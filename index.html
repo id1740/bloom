@@ -624,6 +624,131 @@ dialog.timing{width:min(520px,95vw);max-height:94dvh}
 }
 @media(max-width:390px){#timbre .chev{display:none}#synthModal .synCard{padding:8px}.synParam{gap:5px}}
 
+
+/* One workspace for monitoring, playing and editing. */
+#instrument.editing{--edge:clamp(15px,3.8vw,100px)}
+#instrument.editing,#instrument.editing.rackOpen{min-height:0;height:auto;min-block-size:100dvh}
+#instrument.editing main{flex:1 0 auto;min-height:auto}
+#instrument.editing header{height:clamp(52px,7.6vh,80px)}
+#instrument.editing header .thin{height:35px}
+#instrument.editing #info{order:-1;display:flex;align-items:center;padding:0;margin:0 var(--edge);height:clamp(49px,7vh,78px);gap:16px;flex:none;justify-content:flex-start;text-align:left}
+.editing #info>div:first-child,.editing #info .stat{display:flex;align-items:center;gap:18px;min-width:0;margin:0}
+.editing #info>div:first-child{flex:1}
+.editing #info #keyTitle{font-size:10px;letter-spacing:1.3px;flex:none;max-width:22vw;text-align:left}
+#instrument.editing #info #chord{font-size:clamp(26px,3.7vh,40px);line-height:1.12}
+#instrument.editing #info #notes{display:flex;flex-wrap:nowrap;position:static;overflow:auto hidden;scrollbar-width:none;max-width:none;gap:5px;letter-spacing:.1px;height:auto;margin:0;font-size:13px;white-space:nowrap;pointer-events:auto}
+#instrument.editing #info #notes b{padding:5px 7px;font-size:12px;flex:none}
+.editing #info #upcoming{flex-direction:row;align-items:center;gap:10px;white-space:nowrap}
+.editing #nextName{font-size:20px;font-weight:700}
+.editing #sounding{margin:0;padding-right:17px;border-right:1px solid #ffffff21;font-size:12px;color:#a6adc9}
+.editing.demo #sounding{padding:0;border:0}
+#instrument.editing #pointTools{margin:0 var(--edge) 7px;gap:12px;flex:none;justify-content:space-between}
+#instrument.editing #voiceActions{margin:0;border:0;padding:0;gap:8px;flex-wrap:nowrap;flex-direction:row}
+#pointTools .voiceBar{gap:10px;min-width:0}
+#pointTools .editTools{gap:2px}
+#pointTools .barTitle{font-size:12px}
+#pointTools #voices{gap:5px}
+#pointTools #voices button{width:29px;min-width:29px;height:29px;font-size:12px}
+#pointTools button{height:31px;min-width:30px;font-size:12px}
+#pointTools #voiceActions button{padding:0 8px}
+#pointTools .lifeOptions label{gap:4px;font-size:12px;color:#a6adc7}
+#pointTools .lifeOptions label svg{width:14px}
+#pointTools #forkSeconds{height:29px;width:42px;font-size:12px}
+#pointTools .lifeOps,#pointTools .lifeOptions{gap:4px}
+#pointTools #addPoint{margin:0 3px;padding:0 8px}
+#locatePlay[aria-pressed=true]{color:#7ff6df;background:#7afbdc0c}
+#instrument.editing #pointHint{display:none}
+#instrument.editing #pointHint.armed,#instrument.editing.emptyVoices #pointHint{display:flex;margin-block:0 6px;min-height:0;color:#ddccff}
+#instrument.editing #stage{flex:1 0 184px;min-height:184px;margin:0 var(--edge);border-radius:13px;box-shadow:0 10px 30px #01020b30}
+#instrument.editing #drumRack{--kitRow:calc(var(--hitsH,126px) / 6);margin:0 var(--edge);border-radius:10px}
+#instrument.editing .drumStrip{min-height:31px;padding-block:2px}
+#instrument.editing #pointProps,#instrument.editing #hitProps{padding-block:6px 2px;border:0;font-size:12px;flex:none}
+#instrument.editing :is(#pointProps,#hitProps) :is(input[type=text],select,button){height:30px}
+#instrument.editing #piano{display:block;flex:none;margin:0 var(--edge);height:var(--keysH,64px)}
+.editing #piano .key{font-size:10px;padding-bottom:5px;overflow:hidden}
+.editing #piano .key.black{padding-bottom:3px}
+.panelGrip{display:none}
+.editing.rackOpen #drumRackGrip,.editing #pianoGrip{display:flex;align-items:center;justify-content:center;flex:none;height:13px;margin:0 var(--edge);cursor:ns-resize;touch-action:none;user-select:none}
+.panelGrip:before{content:'';width:50px;height:4px;background:#585c77;border-radius:5px;transition:width .18s, background .18s}
+.panelGrip:is(:hover,.pressed,:focus-visible):before{width:86px;background:var(--lav)}
+#instrument.editing:not(.rackOpen) #drumRack{margin-top:7px}
+#instrument.editing footer{margin-top:7px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#instrument.editing .transport{margin-top:5px}
+#instrument.editing #play{width:clamp(44px,6.1vh,63px);height:clamp(44px,6.1vh,63px)}
+#instrument #pointMode svg{display:block}
+@media(max-width:1380px){
+ #pointTools .barTitle,#pointTools .sep{display:none}
+ #pointTools #voiceActions button{padding:0 5px}
+ #pointTools .lifeOps button{font-size:11px}
+ #pointTools .lifeOptions label svg{display:none}
+}
+@media(max-width:1260px) and (min-width:981px){
+ #pointTools #voiceActions .lifeOps button{font-size:0;gap:0;min-width:32px}
+ #pointTools #voiceActions .lifeOps button svg{display:block}
+ #pointTools .lifeOps button#spawnVoice{font-size:12px;gap:4px}
+ #pointTools .lifeOps button span{font-size:0}
+}
+@media(max-width:980px){
+ #instrument.editing #pointTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+ #instrument.editing #voiceActions{grid-area:2/1/3/-1;justify-content:space-between}
+ .editing #info .stat,.editing #info>div:first-child{gap:9px}
+ .editing #info #keyTitle{font-size:9px;letter-spacing:.6px}
+ .editing #sounding{display:none}
+ #pointTools .lifeOptions,#pointTools .lifeOps{width:auto}
+}
+@media(max-width:680px){
+ #instrument.editing{--edge:3vw}
+ #instrument.editing #info{height:46px;gap:6px}
+ #instrument.editing #info #keyTitle{display:none}
+ #instrument.editing.titans #info #keyTitle{display:flex;font-size:8px}
+ #instrument.editing #info #chord{font-size:21px}
+ #instrument.editing #info #notes{gap:3px;font-size:10px}
+ #instrument.editing #info #notes b{font-size:9px;padding:4px 3px;border-radius:4px}
+ .editing #info #upcoming{gap:4px}
+ .editing #upcoming .caption{font-size:0;gap:0}
+ .editing #nextName{font-size:14px}
+ #instrument.editing #pointTools{grid-template-columns:1fr;gap:2px;margin-bottom:5px}
+ #instrument.editing #pointTools .voiceBar{width:100%;min-width:0;overflow:hidden}
+ #pointTools .editTools{grid-row:3;justify-content:space-between}
+ #pointTools #voiceActions .lifeOps button{font-size:0;gap:0;min-width:31px}
+ #pointTools #voiceActions .lifeOps button svg{display:block;width:16px}
+ #pointTools #voiceActions .lifeOps button#spawnVoice{font-size:11px;gap:3px}
+ #pointTools #voiceActions .lifeOptions{gap:2px}
+ #pointTools #voices button{min-width:30px;width:30px;height:30px}
+ #instrument.editing #stage{flex-basis:222px}
+ .editing #piano .key{font-size:7px}
+ #instrument.editing footer{margin-top:3px}
+ .editing #drumRackGrip,.editing #pianoGrip{height:16px}
+}
+@media(max-width:360px){
+ #pointTools #voiceActions .lifeOps button#spawnVoice{font-size:0;gap:0}
+}
+#instrument #lengths svg:first-child{display:block}
+#instrument.editing #info #notes b{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+#instrument.editing #pointTools #voiceActions .lifeOptions label{cursor:text}
+#instrument.editing #info #keyTitle:not(:disabled){pointer-events:auto}
+#instrument #pointMode[aria-pressed=true] svg:first-child{color:inherit}
+#instrument.editing #stage{border-color:#bda9ff30}
+@media(max-width:680px){
+ #instrument.editing #info #notes b{min-width:0}
+ #instrument.editing #pointProps{display:grid;grid-template-columns:1fr auto auto;row-gap:3px}
+ #instrument.editing.hitPicked #pointProps{display:none}
+ #instrument.editing #pointProps label{justify-content:flex-start}
+ #instrument.editing #pointProps label:nth-child(2){grid-column:1}
+ #instrument.editing #pointProps label:nth-child(3){grid-column:2/4;justify-content:flex-end}
+ #instrument.editing #pointProps #ramp{grid-column:1/-1}
+ #instrument.editing .editTools button{min-width:34px}
+ #instrument.editing #pointTools .editTools #addPoint{margin:0}
+}
+@media(min-width:681px) and (max-height:750px){
+ #instrument.editing header{height:48px}
+ #instrument.editing #info{height:43px}
+ #instrument.editing #pointTools{margin-bottom:4px}
+ #instrument.editing footer{margin-top:3px;padding-bottom:6px}
+ #instrument.editing .transport{margin-top:2px}
+ #instrument.editing #pointProps,#instrument.editing #hitProps{padding-block:4px 0}
+}
+
 </style>
 <style>#exchange{color:#88e2d2;border-color:#88e2d23d;background:#88e2d20a;gap:7px;padding:0 13px}
 #exchange svg:first-child{display:block;color:inherit;width:18px}
@@ -778,9 +903,171 @@ dialog.timing{width:min(520px,95vw);max-height:94dvh}
  .mxListen{font-size:10px;max-width:110px}
 }
 @media(max-width:370px){.mxTools svg,#mixClock{display:none}#mixDialog button{padding:0 6px}.mxRow{padding:9px}.mxGlyph{display:none}#mixDialog #mixApply{padding:0 8px}}
+
+/* Voice rail in the shared time-axis gutter. */
+#stage .voiceBar{display:none}
+#instrument.editing #stage{touch-action:pan-y;container-type:size}
+#instrument.editing #stage .voiceBar{
+ display:flex;flex-direction:column;align-items:stretch;position:absolute;inset:0 auto 0 0;gap:0;
+ width:62px;max-width:none;overflow:hidden;border-right:1px solid #b0afff20;background:#141625;touch-action:pan-y;
+}
+#stage .railLabel{height:55px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#1b1d30;border-bottom:1px solid #b0afff20}
+#stage .railLabel>span:first-child{font-size:9px;font-weight:700;color:#b9bcd4;text-transform:uppercase;letter-spacing:.55px}
+#instrument #stage #sounding{display:block;border:0;margin:0;padding:0;color:#e4e4f8;min-width:0;font-size:12px;line-height:1.3;font-weight:700;text-align:center;white-space:nowrap}
+#stage #voices{
+ position:relative;flex:1;min-height:0;flex-direction:column;align-items:center;justify-content:safe center;width:100%;
+ overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;
+ gap:clamp(3px,1.55cqh,9px);padding:7px 0;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#51546e transparent
+}
+#stage #voices button{
+ --d:clamp(25px,calc(11.1cqh - 9px),34px);flex:none;width:var(--d);min-width:var(--d);height:var(--d);
+ font-size:clamp(11px,3.7cqh,13px);border:1px solid color-mix(in srgb,var(--voice) 20%,transparent);
+}
+#stage #voices button[aria-pressed=true]{outline:1px solid color-mix(in srgb,var(--voice) 58%,transparent);outline-offset:2px}
+#stage #voices button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@container (width < 620px){
+ #instrument.editing #stage .voiceBar{width:40px}
+ #stage .railLabel>span:first-child{display:none}
+ #instrument #stage #sounding{font-size:10px;letter-spacing:-.4px}
+ #stage #voices button{--d:27px}
+}
+@container (height < 304px){
+ #stage .railLabel{height:33px}
+ #stage .railLabel>span:first-child{display:none}
+}
+/* Keep the regular scene header outside the editor layout. */
+#workspaceTools{display:contents}
+#instrument.editing #workspaceTools{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 var(--edge);flex:none;padding:9px 0}
+#instrument.editing #workspaceTools #info{margin:0;gap:14px;flex:1;min-width:0;height:48px}
+#instrument.editing #workspaceTools #pointTools{margin:0;display:flex;flex-direction:row;gap:12px;flex:none}
+#instrument.editing #workspaceTools #info>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 15px;align-items:center;flex:0 1 auto}
+#instrument.editing #workspaceTools .stat{display:contents}
+#instrument.editing #workspaceTools #keyTitle{display:flex;grid-column:1;grid-row:1;justify-content:flex-start;font-size:9px;line-height:12px;white-space:nowrap;letter-spacing:1px;max-width:150px;overflow:hidden;gap:5px}
+#instrument.editing #workspaceTools #chord{grid-column:1;grid-row:2;font-size:27px;line-height:30px}
+#instrument.editing #workspaceTools #notes{grid-column:2;grid-row:1/3;gap:4px;max-width:100%;justify-content:flex-start}
+#instrument.editing #workspaceTools #notes b{padding:5px;min-width:28px;font-size:11px}
+#instrument.editing #workspaceTools #upcoming{flex:none;gap:7px;color:#c3c4d9}
+#workspaceTools #upcoming .caption{font-size:0;gap:0}
+#workspaceTools #nextName{font-size:17px;letter-spacing:-.4px}
+#instrument.editing #workspaceTools #voiceActions{padding-right:12px;border-right:1px solid #ffffff1c}
+#instrument.editing #workspaceTools .editTools{width:auto}
+#instrument.editing #workspaceTools .lifeOps,#instrument.editing #workspaceTools .lifeOptions{width:auto}
+@media(max-width:1450px){
+ #instrument.editing #workspaceTools{gap:12px}
+ #instrument.editing #workspaceTools #info{gap:8px}
+ #instrument.editing #workspaceTools #info>div:first-child{column-gap:9px}
+ #instrument.editing #workspaceTools #notes{gap:3px}
+ #instrument.editing #workspaceTools #notes b{min-width:24px;padding:4px;font-size:11px}
+ #instrument.editing #workspaceTools .sep{display:none}
+ #instrument.editing #workspaceTools #voiceActions button{padding:0 5px;font-size:11px}
+}
+@media(max-width:1260px){
+ #instrument.editing #workspaceTools #voiceActions .lifeOps button{font-size:0;gap:0;min-width:31px}
+ #instrument.editing #workspaceTools #voiceActions .lifeOps button svg{display:block}
+ #instrument.editing #workspaceTools #voiceActions .lifeOps #spawnVoice{font-size:11px;gap:3px}
+}
+@media(max-width:1050px){
+ #instrument.editing #workspaceTools #info #notes{display:grid;grid-template-columns:repeat(4,max-content);grid-auto-flow:column;grid-template-rows:repeat(2,1fr);gap:2px}
+ #instrument.editing #workspaceTools #info #notes b{min-width:23px;font-size:10px;padding:2px 3px;border-radius:5px}
+ #instrument.editing #workspaceTools #voiceActions{padding-right:6px}
+ #instrument.editing #workspaceTools #pointTools{gap:6px}
+ #instrument.editing #workspaceTools #info #keyTitle{max-width:95px;letter-spacing:.4px}
+ #instrument.editing #workspaceTools #info #chord{font-size:23px}
+}
+@media(min-width:681px) and (max-width:900px){
+ #instrument.editing #workspaceTools #voiceActions .lifeOps #spawnVoice,#instrument.editing #workspaceTools #addPoint{font-size:0;gap:0;padding:0}
+ #instrument.editing #workspaceTools #voiceActions .lifeOptions label svg{display:none}
+ #instrument.editing #workspaceTools #pointTools button{min-width:27px;padding:0}
+ #instrument.editing #workspaceTools #pointTools .lifeOps button{min-width:28px}
+ #instrument.editing #workspaceTools #info #notes{display:none}
+}
+@media(max-width:680px){
+ #instrument.editing #workspaceTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 var(--edge);padding:6px 0}
+ #instrument.editing #workspaceTools #pointTools{display:contents}
+ #instrument.editing #workspaceTools #info{grid-area:1/1;gap:4px;height:40px}
+ #instrument.editing #workspaceTools #info #chord{font-size:20px;line-height:24px}
+ #instrument.editing #workspaceTools #info #keyTitle{font-size:8px;max-width:30vw}
+ #instrument.editing #workspaceTools #info #notes{display:none}
+ #instrument.editing #workspaceTools #info>div:first-child{column-gap:0}
+ #instrument.editing #workspaceTools #upcoming{gap:1px}
+ #instrument.editing #workspaceTools #nextName{font-size:14px}
+ #instrument.editing #workspaceTools #voiceActions{grid-area:2/1/3/-1;padding:0;border:0}
+ #instrument.editing #workspaceTools .editTools{grid-area:1/2;gap:1px}
+ #instrument.editing #workspaceTools .editTools button{min-width:30px;padding:0}
+ #instrument.editing #workspaceTools .editTools #addPoint{font-size:0;gap:0}
+}
+@media(max-width:420px){
+ #instrument.editing #workspaceTools #info #upcoming{display:none}
+}
+@media(max-width:360px){
+ #instrument.editing #workspaceTools #voiceActions .lifeOps #spawnVoice{font-size:0;gap:0}
+ #instrument.editing #workspaceTools .editTools button{min-width:27px}
+}
+/* Low-profile playback rail. */
+#instrument footer,#instrument.editing footer{margin-top:4px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#instrument footer .transport,#instrument.editing footer .transport{margin-top:2px;align-items:center;row-gap:4px}
+#instrument footer #play,#instrument.editing footer #play{
+ width:72px;height:33px;aspect-ratio:auto;border-radius:9px;box-shadow:inset 0 1px 1px #ffffff4a,0 3px 15px #9d81ff16;flex:none
+}
+#instrument footer #play svg{height:18px;width:18px}
+#instrument footer :is(.icon,#timbre,#bassLaunch,#synthLaunch,#mixLaunch){height:33px}
+#instrument footer .icon{border-radius:9px}
+#instrument footer #controls{gap:clamp(5px,1vw,20px)}
+@media(min-width:681px) and (max-width:960px){
+ #instrument footer #controls{gap:2px}
+ #instrument footer #controls .icon{width:30px}
+ #instrument footer #play,#instrument.editing footer #play{width:54px}
+}
+@media(max-width:680px){
+ #instrument footer #play,#instrument.editing footer #play{height:35px;width:73px}
+}
+/* A convertible can have touch points even with a mouse as primary input. */
+/* The thin monitor shares the keyboard's pitch map and live voice colours. */
+html:not(.touchKeys) #instrument.editing #pianoGrip{display:none}
+html:not(.touchKeys) #instrument #piano{
+ display:block;height:22px;flex:none;margin:6px var(--edge) 0;pointer-events:none;
+ touch-action:auto;container-type:inline-size;border-radius:3px
+}
+html:not(.touchKeys) #instrument #piano .key{
+ height:100%;border-radius:3px;padding:0 0 1px;font:700 9px/10px Manrope,Arial,sans-serif;
+ letter-spacing:0;overflow:hidden;white-space:nowrap
+}
+html:not(.touchKeys) #instrument #piano .key:not(.black){
+ background:linear-gradient(#171a29,#2b2e41);box-shadow:inset 0 0 0 1px #ffffff0c
+}
+html:not(.touchKeys) #instrument #piano .key.black{
+ height:50%;background:#070811;border-radius:0 0 2px 2px;font-size:8px;line-height:10px;padding:0;
+ box-shadow:0 1px 2px #03040888
+}
+html:not(.touchKeys) #instrument #piano .key:before{background:var(--c,#c7afff)}
+html:not(.touchKeys) #instrument #piano .key.press:before{background:#f3ecff}
+html:not(.touchKeys) #instrument #piano .key.lit{
+ box-shadow:0 0 9px color-mix(in srgb,var(--c) 34%,transparent)
+}
+html:not(.touchKeys) #instrument #piano .key span{display:block;font-size:inherit}
+html:not(.touchKeys) #instrument #piano .key:not(.lit):not(.press){color:#a2a6bd}
+@container (width < 940px){
+ html:not(.touchKeys) #instrument #piano .key.black span{display:none}
+}
+@container (width < 670px){
+ html:not(.touchKeys) #instrument #piano .key span{display:none}
+}
+
+html:not(.touchKeys) #synKeys,.touchKeys #synPitchSelect{display:none}
+#synPitchSelect{display:flex;align-items:center;gap:9px;font-size:12px;color:#c6c6e0}
+#synPitchSelect select{min-width:78px}
+@media(max-width:740px){
+ #instrument.editing.titans #workspaceTools #info #keyTitle{max-width:135px;font-size:7px}
+}
+@media(max-width:420px){
+ #instrument.editing #workspaceTools #info #keyTitle{max-width:calc(94vw - 226px);text-overflow:ellipsis;display:block;text-align:left}
+ #instrument.editing.titans #workspaceTools #info #keyTitle{max-width:calc(94vw - 226px)}
+ #instrument.editing #workspaceTools #info #chord{font-size:18px}
+}
+
 </style></head>
 <body>
-<div id="instrument">
+<div id="instrument" class="editing">
 <div id="hazeLayer" aria-hidden="true"></div>
 <header>
 <div id="logo"><svg viewBox="-22 -22 44 44" aria-hidden="true" id="petals"></svg>Bloom</div>
@@ -796,9 +1083,29 @@ dialog.timing{width:min(520px,95vw);max-height:94dvh}
 </div>
 </header>
 <main>
+<div id="workspaceTools">
+<div id="info">
+<div><button class="caption" id="keyTitle" disabled></button><div class="stat"><h1 id="chord"></h1><div id="notes"></div></div></div>
+<button id="upcoming" title="Следующий аккорд"><span class="caption">Далее <i data-icon="right"></i></span><span id="nextName"></span></button>
+</div>
+
 <div id="pointTools" class="pointUI">
- <div class="voiceBar"><span class="barTitle">Голос</span><div id="voices" role="group" aria-label="Выбор голоса"></div></div>
- <div class="editTools">
+ <div class="pointUI" id="voiceActions">
+ <div class="lifeOps">
+ <button id="spawnVoice" title="Создать голос в любой точке графика" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12h10m-5-5v10m5-5c4 0 4-7 8-7"/><circle cx="21" cy="5" r="1.7"/></svg>Голос</button>
+ <button id="stopVoice" title="Завершить выбранный голос" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12h12"/><rect x="15" y="8" width="7" height="8" rx="1"/></svg><span id="stopLabel">Стоп</span></button>
+ <button id="splitVoice" title="Разделить голос на две линии" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12h5c6 0 6-7 12-7h3M7 12c6 0 6 7 12 7h3"/><circle cx="7" cy="12" r="2"/></svg>Разделить</button>
+ <button id="mergeVoice" title="Свести выбранный голос с другим" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h3c6 0 6 7 12 7h5M2 19h3c6 0 6-7 12-7"/><circle cx="17" cy="12" r="2"/></svg>Объединить</button>
+ </div>
+ <div class="lifeOptions">
+ <label title="Время расхождения или слияния голосов"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><input id="forkSeconds" type="text" inputmode="decimal" value="1,5" maxlength="6" aria-label="Время разделения и объединения в секундах">с</label>
+ <span class="sep"></span>
+ <button id="muteVoice" aria-label="Заглушить выбранный голос" title="Заглушить выбранный голос"></button>
+ <button id="dropVoice" title="Удалить голос целиком" aria-label="Удалить голос целиком"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-7 4v7m4-7v7"/></svg></button>
+ 
+ </div>
+</div>
+<div class="editTools">
   <button id="addPoint" class="editAction" aria-pressed="false" title="Добавить точку на выбранной линии (A)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Точка</button>
   <button id="undoPoint" title="Отменить (Ctrl+Z)" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button>
   <button id="redoPoint" title="Повторить (Ctrl+Shift+Z)" aria-label="Повторить"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6v2"/></svg></button>
@@ -809,27 +1116,13 @@ dialog.timing{width:min(520px,95vw);max-height:94dvh}
   <button id="pointHelp" aria-label="Как редактировать точки" title="Как редактировать точки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4.3 2.2c-1.3.8-1.6 1.3-1.6 2.3m0 3.1v.1"/></svg></button>
  </div>
 </div>
-<div class="pointUI" id="voiceActions">
- <div class="lifeOps">
- <button id="spawnVoice" title="Создать голос в любой точке графика" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12h10m-5-5v10m5-5c4 0 4-7 8-7"/><circle cx="21" cy="5" r="1.7"/></svg>Голос</button>
- <button id="stopVoice" title="Завершить выбранный голос" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12h12"/><rect x="15" y="8" width="7" height="8" rx="1"/></svg><span id="stopLabel">Стоп</span></button>
- <button id="splitVoice" title="Разделить голос на две линии" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12h5c6 0 6-7 12-7h3M7 12c6 0 6 7 12 7h3"/><circle cx="7" cy="12" r="2"/></svg>Разделить</button>
- <button id="mergeVoice" title="Свести выбранный голос с другим" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 5h3c6 0 6 7 12 7h5M2 19h3c6 0 6-7 12-7"/><circle cx="17" cy="12" r="2"/></svg>Объединить</button>
- </div>
- <div class="lifeOptions">
- <label title="Время расхождения или слияния голосов">Переход, с <input id="forkSeconds" type="text" inputmode="decimal" value="1,5" maxlength="6" aria-label="Время разделения и объединения в секундах"></label>
- <span class="sep"></span>
- <button id="muteVoice" aria-label="Заглушить выбранный голос" title="Заглушить выбранный голос"></button>
- <button id="dropVoice" title="Удалить голос целиком" aria-label="Удалить голос целиком"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-7 4v7m4-7v7"/></svg></button>
- <span id="sounding" aria-label="Число звучащих голосов"></span>
- </div>
 </div>
 <div class="pointUI" id="pointHint"></div>
-<div id="info">
-<div><button class="caption" id="keyTitle" disabled></button><div class="stat"><h1 id="chord"></h1><div id="notes"></div></div></div>
-<button id="upcoming" title="Следующий аккорд"><span class="caption">Далее <i data-icon="right"></i></span><span id="nextName"></span></button>
-</div>
-<div id="stage" aria-label="Движение голосов. Перетаскивайте для перемотки"><canvas id="space"></canvas></div>
+<div id="stage" aria-label="Движение голосов. Перетаскивайте для перемотки"><canvas id="space"></canvas>
+<div class="voiceBar"><div class="railLabel" title="Звучащие голоса и общее число голосов"><span>Голоса</span><span id="sounding" class="pointUI" aria-label="Число звучащих голосов"></span>
+</div><div id="voices" role="group" aria-label="Выбор голоса"></div></div>
+ </div>
+<div class="panelGrip" id="drumRackGrip" role="separator" aria-orientation="horizontal" aria-label="Высота ударных" aria-controls="drumRack" tabindex="0" title="Высота ударных · Тяните вверх или вниз. Двойной щелчок сбрасывает размер"></div>
 <section id="drumRack" aria-label="Редактор ударных">
  <div class="drumStrip">
   <button id="foldKit" aria-expanded="true" aria-controls="drumLanes"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Ударные</button>
@@ -868,6 +1161,7 @@ dialog.timing{width:min(520px,95vw);max-height:94dvh}
  <button id="deletePoint" class="editAction" title="Удалить точку (Delete)" aria-label="Удалить точку"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-7 4v7m4-7v7"/></svg><span>Удалить</span></button>
  <button id="resetPoints" title="Вернуть исходные точки" aria-label="Сброс точек"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.8 10a8.5 8.5 0 1 1 .6 6"/></svg></button>
 </div>
+<div class="panelGrip" id="pianoGrip" role="separator" aria-orientation="horizontal" aria-label="Высота клавиатуры" aria-controls="piano" tabindex="0" title="Высота клавиатуры · Тяните вверх или вниз. Двойной щелчок сбрасывает размер"></div>
 <div id="piano" role="group" aria-label="Клавиатура синтезатора"></div>
 </main>
 <footer>
@@ -972,6 +1266,7 @@ dialog.timing{width:min(520px,95vw);max-height:94dvh}
  </div>
  <div class="synListen">
   <button class="synPill" id="synHold" aria-pressed="false" title="Удерживать ноту для настройки тембра">Держать ноту</button>
+  <label id="synPitchSelect">Пробная нота<select id="synPitch" aria-label="Нота для прослушивания"></select></label>
   <div id="synKeys" role="group" aria-label="Клавиатура для прослушивания"></div>
  </div>
  <div class="synBottom">
@@ -3751,7 +4046,7 @@ function startBank(fade=.25,offline=null,replaceMelody=false){
  if(!offline&&!previous)silence(.12);
  if(!curves)bake();
  const patch=patches[tone],nodes=[],pairs=[],gain=ac.createGain();
- const section=sections[steps[indexAt(position)].k];
+ const section=sections[steps[indexAt(previous?current():position)].k];
  loopLo=repeatMode===2?section.start:0;loopHi=repeatMode===2?section.end:duration;
  if(tone===ORCHESTRA||tone===AIR){
   for(const v of tracks)sampleBuffer(instrumentRole(v));
@@ -3778,6 +4073,7 @@ function startBank(fade=.25,offline=null,replaceMelody=false){
   gain.gain.setValueAtTime(1,now+Math.max(remain*.5,remain-Math.min(program===1?.45:3,steps.at(-1).dur*.4/speed)));
   gain.gain.linearRampToValueAtTime(0,now+remain);
  }
+ const voicesLive=[];
  const startControl=buffer=>{
   const control=ac.createBufferSource();control.buffer=buffer;control.playbackRate.value=rate/8000*speed;
   control.loop=!!repeatMode;control.loopStart=loopLo*rate/8000;control.loopEnd=loopHi*rate/8000;
@@ -3785,7 +4081,16 @@ function startBank(fade=.25,offline=null,replaceMelody=false){
  };
  for(let j=0;j<tracks.length;j++){
   const v=tracks[j];if(v.muted)continue;
-  const slot=v.id%coreCount,control=startControl(curves[j]);
+  const slot=v.id%coreCount;
+  const makeSignal=buffer=>{
+   const src=startControl(buffer);
+   if(offline)return {out:src};
+   const out=ac.createGain(),weight=ac.createGain();
+   src.connect(weight).connect(out);
+   return {out,weight,src};
+  };
+  const freq=makeSignal(curves[j]),control=freq.out;
+  const live=voicesLive[j]={freq};
   const pan=ac.createStereoPanner(),amp=ac.createGain();
   pan.pan.value=v.base<0?.48*Math.sin(v.id*2.4):[-.08,.32,-.48,.19,-.26,.52,-.6,.38][slot];
   amp.gain.value=v.base<0?.082:[.121,.097,.089,.081,.074,.065,.059,.047][slot];
@@ -3794,7 +4099,7 @@ function startBank(fade=.25,offline=null,replaceMelody=false){
   }
   if(curves[j].gate){
    const gate=ac.createGain();gate.gain.value=0;
-   startControl(curves[j].gate).connect(gate.gain);connect(amp,pan,gate,gain);
+   live.amplitude=makeSignal(curves[j].gate);live.amplitude.out.connect(gate.gain);connect(amp,pan,gate,gain);
    if(program===ORBIT&&tone===AIR&&['oKeys','oFlute','oGlass'].includes(v.role)&&ac.createDelay){
     const delay=ac.createDelay(2),echo=ac.createGain(),side=ac.createStereoPanner();
     delay.delayTime.value=.535714/speed;echo.gain.value=.26;
@@ -3839,14 +4144,14 @@ function startBank(fade=.25,offline=null,replaceMelody=false){
   retireMelody(previous,now,fade);
   const {kitNodes,bassNodes,stopKit,reese:bass}=previous;
   nodes.push(...kitNodes,...bassNodes);
-  bank={nodes,melodicNodes,gain,stopKit,pairs,envelopes,reese:bass,bed,bassNodes,kitNodes};
+  bank={voicesLive,nodes,melodicNodes,gain,stopKit,pairs,envelopes,reese:bass,bed,bassNodes,kitNodes};
   return;
  }
  const kitNodes=[],stopKit=attachPercussion(now,kitNodes,offline);
  nodes.push(...kitNodes);
  const bassNodes=[],bass=reese.on?reeseGraph(now,bassNodes):null;
  nodes.push(...bassNodes);
- bank={nodes,melodicNodes,gain,stopKit,pairs,envelopes,reese:bass,bed,bassNodes,kitNodes};playing=true;
+ bank={voicesLive,nodes,melodicNodes,gain,stopKit,pairs,envelopes,reese:bass,bed,bassNodes,kitNodes};playing=true;
 }
 function pause(){
  position=current();playing=false;silence(.16);updatePlay();redraw();
@@ -3909,6 +4214,7 @@ function piano(){
   key.style.width=black?(.64/count*100)+'%':'calc(100% / '+count+' - '+gap+')';
   key.setAttribute('aria-label',note(n));key.innerHTML='<span>'+(n%12===0?note(n):'')+'</span>';
   key.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){keyDown(n);setTimeout(()=>keyUp(n),500)}});
+  key.inert=$('piano').dataset.touch==='false';
   $('piano').append(key);if(!black)whites++;
  }
  const active=new Map(),el=$('piano');
@@ -3926,12 +4232,16 @@ function piano(){
 function highlight(q,fl){
  let mask=new Map();
  for(let j=0;j<tracks.length;j++){
-  if(!audible(j,q.t))continue;
+  if(!audible(j,q.t)||!mixHeard(0))continue;
   const val=pitch(q,j),n=Math.round(val);
   if(!mask.has(n))mask.set(n,[j,1-.85*Math.abs(n-val)]);
  }
  let id=[...mask].map(([n,[j,a]])=>n+':'+j+':'+Math.round(a*10)).join('|')+fl;
  if(id===lastMask)return;lastMask=id;
+ if($('piano').dataset.touch==='false'){
+  const names=Array.from(mask.keys(),n=>note(n,fl)).join(', ');
+  $('piano').setAttribute('aria-label',names?'Звучат '+names:'Нет звучащих нот');
+ }
  for(let n=minPitch();n<=maxPitch();n++){
   const el=$('k'+n),data=mask.get(n);
   if(!data&&!el.classList.contains('lit'))continue;
@@ -3942,7 +4252,7 @@ function highlight(q,fl){
 }
 // Subtle hues with similar luminance keep the room brightness stable.
 const chordHues=['#25233a','#1e2638','#192835','#19292f','#292624','#302326','#2e222e','#292336','#1c2738'];
-function draw(t,now){
+function showChord(t){
  let q=locate(t),s=steps[q.i],part=sections[s.k];
  if(oldChord!==program+'-'+q.i+'-'+s.name+'-'+s.notes){
   $('notes').dataset.live='';
@@ -3959,7 +4269,7 @@ function draw(t,now){
   $('nextName').textContent=steps[nextIndex(q.i,1)].name;}
  }
  highlight(q,s.fl);
- if(isAltered()){
+ if(isAltered()||editing&&program!==1){
   const nowNotes=tracks.map((v,j)=>audible(j,t)?Math.round(pitch(q,j)):null);
   const label=nowNotes.join('/')+'-'+program;
   if($('notes').dataset.current!==label||!$('notes').dataset.live){
@@ -3967,6 +4277,10 @@ function draw(t,now){
    $('notes').dataset.current=label;$('notes').dataset.live='1';
   }
  }
+}
+function draw(t,now){
+ showChord(t);
+ const q=locate(t),s=steps[q.i],part=sections[s.k];
  const demo=program===1,epic=studio(program),mid=W*(demo?.36:.5),scale=H/(epic?78:demo?57:47),px=n=>H*(demo?.46:.51)+((demo?57:59.5)-n)*scale;
  const zoom=spanAt(t),at=x=>t+(x-mid)/W*zoom;
  const pen=ctx;pen.clearRect(0,0,W,H);
@@ -4091,7 +4405,14 @@ function render(ms){
  if(playing&&t>=duration&&!repeatMode&&!scrub){pause();position=duration}
  clock(t);tickMix(ms);
  if($('bassDialog').open)bassClock(t);
- if(editing){drawEditor(t);return}
+ if(playing&&gesture?.pendingAudio&&ms-(gesture.lastUpdate??-1000)>(duration>370?105:46)){
+  gesture.pendingAudio=false;gesture.lastUpdate=ms;gesture.previewed=true;
+  refreshVoiceSignals([selectedVoice]);
+ }
+ if(editing){
+  const viewT=preview&&!playing&&!scrub&&t===0?openingTime():t;
+  showChord(viewT);drawEditor(viewT,ms/1000);return;
+ }
  // Show a settled preview of the opening chord before the first gesture.
  draw(preview&&!playing&&!scrub&&t===0?(openingTime()):t,ms/1000);
 }
@@ -4136,7 +4457,7 @@ function load(p,start=0){
  const running=playing;silence();playing=false;position=start;curves=null;
  for(let n of [...manual.keys()])keyUp(n);
  preview=!running&&start===0;
- if(p!==program)kitOpen=true;
+ if(p!==program)kitOpen=layoutPrefs.open??(innerWidth>680);
  mixState={mute:0,solo:0};
  if(p!==program){
   if(program===TITANS)scoreTone=tone;
@@ -4467,7 +4788,7 @@ document.addEventListener('keydown',e=>{
 });
 // Each arrival has a time, a MIDI note and the length of its incoming glide.
 // Until the glide begins, keep the preceding note steady.
-let editing=false,selectedVoice=6,selectedIndex=1,adding=false,gesture=null;
+let editing=true,selectedVoice=6,selectedIndex=1,adding=false,gesture=null;
 let defaults=[],overrides=[],undoStack=[],redoStack=[];
 let windowStart=0,windowLength=12,following=true,hovered=null,playingNote=null;
 let pointKey='',cacheWarning=false;
@@ -4646,7 +4967,6 @@ function restoreEditor(){
  const options=[];
  for(let n=maxPitch();n>=minPitch();n--)options.push('<option value="'+n+'">'+note(n)+'</option>');
  $('nodeNote').innerHTML=options.join('');
- if(editing)preview=false;
  syncTools();
 }
 function frameAround(t,ratio=.5){windowStart=clamp(t-ratio*windowLength,0,Math.max(0,duration-windowLength));redraw()}
@@ -4664,7 +4984,7 @@ function remember(before){
   if(v.target!==null&&!same(prev?.at(-1),lane.at(-1)))tracks[j]={...tracks[j],target:null};
  }
  undoStack.push(before);if(undoStack.length>60)undoStack.shift();
- redoStack=[];finishChanges();
+ redoStack=[];finishChanges();resoundEdits(before);
 }
 function finishChanges(){
  alignJunctions();checkOriginal();curves=null;oldChord='';lastMask='';savePoints();syncTools();redraw();
@@ -4677,14 +4997,14 @@ function applySnapshot(s){
 function historyStep(redo){
  const from=redo?redoStack:undoStack,to=redo?undoStack:redoStack;
  if(!from.length||gesture||hitDrag)return;tool='';
- const running=playing;if(running)pause();
+
  const last=snapshot();to.push(last);applySnapshot(from.pop());adding=false;
  if(kit!==last.kit){
   kitOpen=true;
   const h=selectedHit();if(h&&(hitAt(h)<windowStart||hitAt(h)>windowStart+windowLength))frameAround(hitAt(h));
   savePoints();syncTools();
  }else{focusSelected();finishChanges()}
- if(running)startBank(.1);updatePlay();
+ resoundEdits(last);updatePlay();
 }
 function editLane(){
  const line=activeLine().map(p=>({...p}));
@@ -4704,28 +5024,28 @@ function adjustPoint(line,i,t,n,d){
 }
 function changePoint(t,n,d){
  if(gesture||!tracks.length)return;
- const running=playing;if(running)pause();
+
  const before=snapshot(),line=editLane();
  adjustPoint(line,selectedIndex,t,n,d);
  if(JSON.stringify(line)===JSON.stringify(before.lanes[selectedVoice]||defaults[tracks[selectedVoice]?.base]))applySnapshot(before);
  else remember(before);
- focusSelected();syncTools();redraw();if(running)startBank(.11);updatePlay();
+ focusSelected();syncTools();redraw();updatePlay();
 }
 function removePoint(){
  if(gesture||activeLine().length<=1)return;
- const running=playing;if(running)pause();
+
  const before=snapshot(),line=editLane();
  line.splice(selectedIndex,1);line[0].d=0;selectedIndex=Math.min(selectedIndex,line.length-1);
- adding=false;remember(before);focusSelected();if(running)startBank(.1);updatePlay();
+ adding=false;remember(before);focusSelected();updatePlay();
 }
 function voiceEdit(fn){
  hitID=null;
  if(gesture||scrub)return;
- const running=playing;if(running)pause();
+
  const before=snapshot();
  fn();selectValid();tool='';adding=false;hovered=null;canvas.style.cursor='grab';
  rebuildColors();remember(before);
- if(running&&position<duration)startBank(.1);
+ 
  updatePlay();
 }
 function unlink(id){
@@ -4831,7 +5151,7 @@ function resetLanes(all){
 }
 
 function graphScale(){
- const left=kitOpen?(W<620?74:152):(W<560?35:48),right=W-15,top=65,bottom=H-20;
+ const left=W<620?84:136,right=W-15,top=65,bottom=H-20;
  const lo=minPitch(),hi=maxPitch(),xScale=(right-left)/windowLength,yScale=(bottom-top)/(hi-lo);
  return {left,right,top,bottom,lo,hi,xScale,yScale,
   x:t=>left+(t-windowStart)*xScale,y:n=>bottom-(n-lo)*yScale,
@@ -4867,8 +5187,19 @@ function pointHit(x,y,touch=false){
  }
  return hit||{kind:'empty'};
 }
-function drawEditor(t){
- if(!gesture&&!hitDrag&&(scrub||playing&&following)&&(t<windowStart||t>windowStart+windowLength*.94)&&!(windowStart+windowLength>=duration-.001&&t>=windowStart))frameAround(t,.18);
+function drawEditor(t,now){
+ if(!gesture&&!hitDrag&&!dragPanel&&following&&(scrub||playing)){
+  const target=clamp(t-windowLength*.40,0,Math.max(0,duration-windowLength));
+  if(t<windowStart||t>windowStart+windowLength)windowStart=target;
+  else if(target>windowStart)windowStart+=(target-windowStart)*.23;
+ }
+ const follow=$('locatePlay');
+ const followMode=following&&playing;
+ if(follow.getAttribute('aria-pressed')!==String(followMode)){
+  follow.setAttribute('aria-pressed',String(followMode));
+  follow.title=followMode?'Остановить прокрутку графика':'Вернуться к позиции воспроизведения';
+  follow.setAttribute('aria-label',follow.title);
+ }
  const g=graphScale(),pen=ctx,p=chosen(),col=colors[selectedVoice],to=windowStart+windowLength;
  drawKit(t,g);
  const small=W<600,hi=g.hi,lo=g.lo;
@@ -4882,16 +5213,27 @@ function drawEditor(t){
   if(stroke){pen.strokeStyle=stroke;pen.lineWidth=width;pen.stroke()}
  };
  pen.save();pen.clearRect(0,0,W,H);pen.globalCompositeOperation='source-over';pen.globalAlpha=1;pen.textBaseline='middle';
- const bg=pen.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#121523');bg.addColorStop(1,'#0c0d18');rect(0,0,W,H,bg);
- rect(0,0,W,54,'#171927');rect(0,54,g.left-7,H,'#10111c');
+ const bg=pen.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#121427');bg.addColorStop(.55,'#0e1121');bg.addColorStop(1,'#0a0b16');rect(0,0,W,H,bg);
+ rect(0,0,W,54,'#161829');rect(0,54,g.left-7,H,'#111321');
+ if(g.left>90){
+  label(preview?'ПРЕВЬЮ':'ВРЕМЯ',94,13,'#9397b7','center',9,true);
+  label('АККОРД',94,32,'#b6bad7','center',9,true);
+ }
+ const tx=g.x(t);
+ if(tx>=g.left&&tx<=g.right){
+  const wash=pen.createLinearGradient(tx-90,0,tx+90,0);
+  wash.addColorStop(0,'#997cff00');wash.addColorStop(.5,'#aa96ff13');wash.addColorStop(1,'#997cff00');
+  rect(tx-90,54,180,H-54,wash);
+ }
+
  for(let n=lo;n<=hi;n++){
   const y=g.y(n),anchor=n%12===0;
   if(sharp[n%12].length===2)rect(g.left-6,y-g.yScale/2,W,g.yScale,'#06071240');
   if(anchor||g.yScale>=8)line(g.left-6,y,W,y,anchor?'#888bbb33':'#9294c411');
-  if(anchor&&(!tracks.length||Math.abs(n-p.n)*g.yScale>13))label(note(n),g.left/2-2,y,'#989bb9','center',small?9:11);
+  if(anchor&&(!tracks.length||Math.abs(n-p.n)*g.yScale>13))label(note(n),g.left>90?94:58,y,'#989bb9','center',small?9:11);
  }
  if(tracks.length)rect(g.left-6,g.y(p.n)-g.yScale/2,W,Math.max(1,g.yScale),col+'11');
- if(tracks.length)label(note(Math.round(p.n)),g.left/2-2,g.y(p.n),col,'center',small?9:11,true);
+ if(tracks.length)label(note(Math.round(p.n)),g.left>90?94:58,g.y(p.n),col,'center',small?9:11,true);
  const interval=[.01,.02,.05,.1,.2,.25,.5,1,2,5,10,15,30,60,120,300,600,1200,3600].find(v=>v*g.xScale>=(small?56:82))||7200;
  const shortTime=v=>interval>=1?stamp(Math.round(v)):timeText(v);
  for(let z=Math.ceil((windowStart-.00001)/interval)*interval;z<=to+.00001;z+=interval){
@@ -4902,7 +5244,8 @@ function drawEditor(t){
  let lastLabel=-100;
  for(let i=indexAt(windowStart);i<steps.length&&steps[i].at<=to;i++){
   const s=steps[i],x=g.x(s.at),xx=Math.max(g.left,x),end=Math.min(g.right,g.x(s.end));
-  const c=i===indexAt(t)?'#dbccff':'#aaaeca';
+  const active=i===indexAt(t),c=active?'#eee7ff':'#b4b7d1';
+  if(active){rect(xx,21,end-xx,18,'#b598ff22');rect(xx,21,2,18,'#c4abff')}
   if(x>=g.left)line(x,22,x,H,'#b6b2da25');
   if(end-xx>28&&xx>lastLabel+4){
    pen.font='700 '+(small?10:12)+'px Manrope, sans-serif';
@@ -4927,7 +5270,8 @@ function drawEditor(t){
  if(tracks.length&&x1>=g.left&&x1<=g.right)line(x1,41,x1,g.y(p.n),col+'75');
  const playX=g.x(t);
  if(playX>=g.left-.05&&playX<=g.right+.05){
-  line(playX,21,playX,H,'#f2f1ff8f',1.3);
+  if(preview)pen.setLineDash([3,4]);
+  line(playX,21,playX,H,'#f2f1ff8f',1.3);pen.setLineDash([]);
   pen.fillStyle='#efeaff';pen.beginPath();pen.moveTo(playX-4,20);pen.lineTo(playX+4,20);pen.lineTo(playX,26);pen.fill();
  }
  const order=tracks.length?tracks.map((v,j)=>j).filter(j=>j!==selectedVoice).concat(selectedVoice):[];
@@ -4948,9 +5292,10 @@ function drawEditor(t){
   }
   pen.lineTo(g.x(last),g.y(pitch(locate(last),j)));
   pen.lineJoin='round';
-  if(chosenLine){pen.strokeStyle=c+'18';pen.lineWidth=8;pen.stroke()}
-  pen.strokeStyle=c+(chosenLine?'ff':'86');pen.lineWidth=chosenLine?2.3:1.4;pen.stroke();
-  if(audible(j,t)&&playX>=g.left&&playX<=g.right)circle(playX,g.y(pitch(selectedQ,j)),chosenLine?3.8:2.4,c);
+  pen.lineCap='round';
+  pen.strokeStyle=c+(chosenLine?'0e':'08');pen.lineWidth=chosenLine?12:7;pen.stroke();
+  pen.strokeStyle=c+(chosenLine?'24':'12');pen.lineWidth=chosenLine?6:4;pen.stroke();
+  pen.strokeStyle=c+(chosenLine?'ff':'cc');pen.lineWidth=chosenLine?2.25:1.5;pen.stroke();
   for(let i=Math.max(0,pointBefore(lane,windowStart));i<lane.length;i++){
    const pt=lane[i],x=g.x(pt.t),y=g.y(pt.n);if(x<g.left-.05)continue;if(x>g.right+.05)break;
    const sel=chosenLine&&i===selectedIndex,over=hovered?.kind==='point'&&hovered.i===i&&hovered.j===j;
@@ -4959,10 +5304,35 @@ function drawEditor(t){
    }
    if(i===lane.length-1&&tracks[j].ended){rect(x+6,y-5,3,10,c);rect(x+10,y-5,2,10,c)}
    if(sel){circle(x,y,12,c+'2e');circle(x,y,8,'#10131e',c,2);circle(x,y,4,c)}
-   else circle(x,y,over?6:chosenLine?4.6:3.7,over?'white':chosenLine?c:'#10131e',chosenLine?'#141622':c,1.6);
+   else circle(x,y,over?6:chosenLine?4.4:3.1,over?'white':chosenLine?c:'#10131e',chosenLine?'#141622':c,1.35);
   }
  }
  pen.globalAlpha=1;
+ if(playX>=g.left-.05&&playX<=g.right+.05){
+  pen.save();pen.beginPath();pen.rect(0,54,W,H-54);pen.clip();
+  pen.globalCompositeOperation='lighter';
+  for(const j of order){
+   if(!audible(j,t)||!clouds[j]||!mixHeard(0))continue;
+   const y=g.y(pitch(selectedQ,j)),c=colors[j];
+   let overlap=1;
+   for(const k of order)if(j!==k&&audible(k,t))overlap+=clamp(1-Math.abs(g.y(pitch(selectedQ,k))-y)/9);
+   const weight=voiceWeight(j,t)/overlap;
+   const r=clamp(g.yScale*5.3,13,32)*(1+.045*Math.sin(2*now+j));
+   pen.globalAlpha=weight*.48;pen.drawImage(clouds[j],playX-1.7*r,y-r,3.4*r,2*r);
+   pen.globalAlpha=weight*.89;pen.drawImage(clouds[j],playX-12,y-12,24,24);
+   pen.globalAlpha=weight;circle(playX,y,j===selectedVoice?4.1:3.15,'#fff');
+   if(!playing||tracks.length>42)continue;
+   for(let k=0;k<14;k++){
+    const [a,b,u,d]=dust[(j*14+k)%dust.length],f=mod(a+now*(.31+d*.18),1);
+    const x=playX-f*clamp(g.xScale*.95,35,120),i=Math.round((x-g.left)*count/(g.right-g.left));
+    if(i<0||!samples[i]||!visible(j,samples[i].t))continue;
+    pen.globalAlpha=(1-f)*(.32+.58*b)*weight;
+    const py=g.y(pitch(samples[i],j))+(b-.5)*f*17;
+    rect(x,py,1.5+u,1.15,c);
+   }
+  }
+  pen.restore();
+ }
  updateVoiceStatus(t);
  if(tool&&hovered&&hovered.y>54)drawToolPreview(g,pen,label,circle,line);
  if(gesture?.kind==='point'||gesture?.kind==='duration'||(adding&&hovered&&hovered.y>54)){
@@ -4983,9 +5353,15 @@ function syncTools(){
  const maxD=pointLimits(lane,selectedIndex).room;
  $('instrument').style.setProperty('--pick',colors[selectedVoice]||'#c7b4ff');
  updateVoiceTools();kitSync();
- $('pointMode').setAttribute('aria-pressed',String(editing));
- $('editLabel').textContent=editing?'Готово':'Точки';
- $('pointMode').title=editing?'Закрыть редактор (E)':'Редактор точек (E)';
+ const scene=$('pointMode');
+ if(scene.dataset.scene!==String(!editing)){
+  scene.dataset.scene=String(!editing);
+  scene.setAttribute('aria-pressed',String(!editing));
+  scene.title=editing?'Скрыть панели и открыть сцену (E)':'Показать инструменты (E)';
+  scene.setAttribute('aria-label',scene.title);
+  $('editLabel').textContent=editing?'Сцена':'Редактор';
+  scene.querySelector('svg').innerHTML=editing?'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>':'<path d="m15 5 4 4M4 20l4.8-1.3L21 6.5 17.5 3 5.3 15.2Z"/>';
+ }
  $('addPoint').setAttribute('aria-pressed',String(adding));
  for(let [i,button] of Array.from($('voices').children).entries())button.setAttribute('aria-pressed',String(selectedVoice===i));
  $('undoPoint').disabled=!undoStack.length;$('redoPoint').disabled=!redoStack.length;
@@ -5001,17 +5377,13 @@ function syncTools(){
  redraw();
 }
 function pointMode(){
- if(gesture||scrub)return;
- editing=!editing;hitID=null;hitDrag=null;tool='';adding=false;hovered=null;following=true;
+ if(gesture||hitDrag||scrub||dragPanel)return;
+ editing=!editing;tool='';adding=false;hovered=null;
  $('instrument').classList.toggle('editing',editing);
  $('stage').setAttribute('aria-label',editing?'Редактор голосов. Выберите точку и перетащите по графику.':'Движение голосов. Перетаскивайте для перемотки');
- if(editing){
-  preview=false;
-  const t=current();
-  selectedIndex=nearestIndex(activeLine(),t===0?openingTime():t);
-  frameAround(t,.32);
- }else{canvas.style.cursor='';oldChord='';lastMask=''}
- resize();syncTools();wake();redraw();
+ if(editing&&following&&(current()<windowStart||current()>windowStart+windowLength))frameAround(current(),.4);
+ canvas.style.cursor='';oldChord='';lastMask='';preview=false;
+ syncTools();resize();wake();redraw();
 }
 $('pointMode').onclick=pointMode;
 function pick(j,i){
@@ -5041,32 +5413,36 @@ function toolText(){
  return W<660?'Тяните точки и ромб перехода. Выберите действие и коснитесь графика.':'Тяните точку по времени и высоте. Ромб меняет начало перехода. Для действий с голосами выберите инструмент и нажмите на график.';
 }
 function updateVoiceStatus(t){
- const ids=[];if(mixAllowed(0))tracks.forEach((v,j)=>{if(audible(j,t))ids.push(j)});
+ const ids=[];if(mixHeard(0))tracks.forEach((v,j)=>{if(audible(j,t))ids.push(j)});
  const key=ids.join('.')+'|'+tracks.length;
  if(key===lastActiveKey)return;
  lastActiveKey=key;
- $('sounding').textContent='Звучат '+ids.length+' / '+tracks.length;
+ $('sounding').textContent=ids.length+' / '+tracks.length;
+ $('sounding').setAttribute('aria-label','Звучат '+ids.length+' из '+tracks.length+' голосов');
  Array.from($('voices').children).forEach((el,j)=>el.classList.toggle('idle',!ids.includes(j)));
 }
+function ensureVoiceVisible(){
+ const box=$('voices'),sel=box.children[selectedVoice];
+ if(!editing||!sel||!box.clientHeight)return;
+ const top=sel.offsetTop,bottom=top+sel.offsetHeight;
+ if(top<box.scrollTop+3)box.scrollTop=Math.max(0,top-4);
+ else if(bottom>box.scrollTop+box.clientHeight-3)box.scrollTop=bottom-box.clientHeight+4;
+}
+new ResizeObserver(ensureVoiceVisible).observe($('voices'));
 function updateVoiceTools(){
  const key=tracks.map((v,j)=>[v.id,+v.muted,v.ended?voiceEnd(j):'-'].join(':')).join('|')+';';
  const has=tracks.length>0,v=tracks[selectedVoice];
  if(key!==buttonKey){
-  const box=$('voices'),scroll=box.scrollLeft;box.replaceChildren();
+  const box=$('voices'),scroll=box.scrollTop;box.replaceChildren();
   tracks.forEach((voice,j)=>{
    const b=document.createElement('button');
    b.textContent=numberFor(j);b.title=(voice.name?voice.name+' · ':'')+'Голос '+numberFor(j)+(voice.muted?' · без звука':'')+(voice.ended?' · до '+timeText(voiceEnd(j)):'');
    b.setAttribute('aria-label',b.title);b.style.setProperty('--voice',colors[j]);
    b.classList.toggle('silent',voice.muted);b.onclick=()=>{tool='';selectVoice(j)};box.append(b);
   });
-  box.scrollLeft=scroll;buttonKey=key;lastActiveKey='';
+  box.scrollTop=scroll;buttonKey=key;lastActiveKey='';
  }
- const box=$('voices'),sel=box.children[selectedVoice];
- if(sel){
-  const left=sel.offsetLeft-box.offsetLeft;
-  if(left<box.scrollLeft)box.scrollLeft=Math.max(0,left-4);
-  if(left+sel.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollLeft=left+sel.offsetWidth-box.clientWidth+4;
- }
+ ensureVoiceVisible();
  $('instrument').classList.toggle('poly',isAltered());
  $('instrument').classList.toggle('emptyVoices',!has);
  $('resetPoints').setAttribute('aria-label',has?'Сброс точек':'Вернуть исходные голоса');
@@ -5075,6 +5451,7 @@ function updateVoiceTools(){
  $('stopVoice').disabled=!has;
  $('stopLabel').textContent=v?.ended?'Продлить':'Стоп';
  $('stopVoice').title=v?.ended?'Продолжить голос после последней точки':'Завершить выбранный голос';
+ $('stopVoice').setAttribute('aria-label',$('stopVoice').title);
  $('splitVoice').disabled=!tracks.some(x=>!x.muted);
  $('mergeVoice').disabled=!v||v.muted||!tracks.some((x,i)=>i!==selectedVoice&&!x.muted);
  $('muteVoice').disabled=$('dropVoice').disabled=!has;
@@ -5167,7 +5544,8 @@ $('pointHelp').onclick=()=>{
   append('p','Название дорожки выключает её звук. «Соло» оставляет только ударные. Кнопка 1/16 привязывает новые и перемещаемые удары к сетке шестнадцатых. Alt временно отключает привязку. Правки сохраняются в этом браузере.','hint');
  }
  for(const [a,b] of [
-  ['Выбор голоса','Нажмите на линию или цветной номер. Список можно прокручивать. Число справа показывает, сколько голосов звучит сейчас.'],
+  ['Рабочий экран','Точки, клавиши и ударные работают вместе. Клавиша E скрывает инструменты и возвращает их. Чтобы изменить высоту панели, потяните разделитель над ней. Клавиатура доступна на сенсорных экранах. Двойной щелчок вернёт исходный размер.'],
+  ['Выбор голоса','Нажмите на линию или цветной номер слева. Колёсико над списком прокручивает голоса. Над списком слева видно, сколько голосов звучит сейчас.'],
   ['Создание и остановка','Нажмите «+ Голос» и укажите время и ноту на графике. «Стоп» завершает выбранный голос в месте щелчка и убирает следующие точки. «Продлить» удерживает последнюю ноту дальше. Для возврата удалённых точек используйте отмену.'],
   ['Разделение','Выберите «Разделить» и нажмите на линию. Новая ветвь уходит от неё за время, указанное сверху. Вторую точку можно передвинуть.'],
   ['Объединение','Выберите уходящий голос, нажмите «Объединить» и укажите точку на другой линии. Первая линия плавно придёт к этой ноте и закончится. Вторая продолжит звучать.'],
@@ -5175,7 +5553,7 @@ $('pointHelp').onclick=()=>{
   ['Перемещение','Тяните круглую точку влево или вправо по времени, вверх или вниз по полутонам. Внизу можно ввести время в секундах и выбрать ноту.'],
   ['Добавление и удаление','Дважды щёлкните на линии или нажмите «+ Точка» и коснитесь графика. Удалите точку кнопкой, правым щелчком или клавишей Delete. У каждого голоса остаётся хотя бы одна точка.'],
   ['Переход','Ромб над графиком отмечает начало скольжения к выбранной точке. Перетащите его или введите время в поле «Переход». Ноль означает мгновенную смену ноты.'],
-  ['Прослушивание','Нажмите на шкалу времени и затем на ▶. Для прокрутки тяните фон, для масштаба используйте колесо мыши или лупы.'],
+  ['Прослушивание','Во время воспроизведения можно двигать точки и ромб перехода. Нажмите на верхнюю шкалу, чтобы перейти к нужному месту. Прицел возвращает слежение за курсором. Для прокрутки тяните фон, для масштаба используйте колесо мыши или лупы.'],
   ['Сохранение','Изменения применяются сразу и сохраняются в этом браузере. Ctrl+Z отменяет правку. Ctrl+Shift+Z возвращает её. В изменённой «Линии Am» звучит сэмпл оригинала.']
  ]){append('h3',a);append('p',b,'hint')}
 };
@@ -5189,7 +5567,11 @@ function setZoom(factor,ratio=.5){
 }
 $('zoomIn').onclick=()=>setZoom(.65,zoomPivot());
 $('zoomOut').onclick=()=>setZoom(1/.65,zoomPivot());
-$('locatePlay').onclick=()=>{frameAround(current(),.32);following=true};
+$('locatePlay').onclick=()=>{
+ if(following&&playing){following=false;notify('Прокрутка остановлена')}
+ else {preview=false;frameAround(current(),.40);following=true}
+ redraw();
+};
 canvas.addEventListener('wheel',e=>{
  if(!editing||gesture||e.ctrlKey||e.metaKey)return;
  e.preventDefault();const g=graphScale();
@@ -5209,18 +5591,79 @@ function numEdit(id){
 }
 numEdit('nodeTime');numEdit('rampTime');
 $('nodeNote').onchange=e=>{const p=chosen();changePoint(p.t,+e.target.value,p.d)};
+// Crossfade control signals at a common song offset. A sustained oscillator
+// never changes phase just because its automation was edited.
+function refreshVoiceSignals(ids){
+ if(!playing||!bank?.voicesLive)return;
+ const changes=[],count=Math.ceil(duration*rate);
+ for(const j of ids){
+  const live=bank.voicesLive[j];
+  if(!live||!tracks[j])continue;
+  const buf=ac.createBuffer(1,count,8000),data=buf.getChannelData(0);
+  const lane=overrides[j];
+  for(let k=0;k<count;k++){
+   const t=k/rate;
+   data[k]=((lane?linePitch(lane,t):pitch(locate(t),j))-60)*100;
+  }
+  changes.push([live.freq,buf]);
+  if(live.amplitude){
+   const gate=ac.createBuffer(1,count,8000),values=gate.getChannelData(0);
+   for(let k=0;k<count;k++){
+    const t=k/rate;
+    values[k]=voiceWeight(j,t)*(program===ORBIT?orbitExpression(j,t,barAt(t)):program===TITANS?expression(j,t,barAt(t)):1);
+   }
+   changes.push([live.amplitude,gate]);
+  }
+ }
+ if(!changes.length)return;
+ const at=Math.max(anchor,ac.currentTime+.014,...changes.map(([row])=>row.ready||0)),offset=songTimeAt(at);
+ if(offset>=duration)return;
+ const end=at+.021;
+ for(const [row,buffer] of changes){
+  const old=row.src,weight=ac.createGain(),src=ac.createBufferSource();
+  src.buffer=buffer;src.playbackRate.value=rate/8000*speed;
+  src.loop=!!repeatMode;src.loopStart=loopLo*rate/8000;src.loopEnd=loopHi*rate/8000;
+  src.connect(weight).connect(row.out);
+  weight.gain.setValueAtTime(0,at);weight.gain.linearRampToValueAtTime(1,end);
+  row.weight.gain.setValueAtTime(1,at);row.weight.gain.linearRampToValueAtTime(0,end);
+  src.start(at,offset*rate/8000);
+  const previous=row.weight;
+  old.onended=()=>previous.disconnect();old.stop(end+.002);
+  for(const list of [bank.nodes,bank.melodicNodes]){
+   const ix=list.indexOf(old);if(ix>=0)list[ix]=src;
+  }
+  Object.assign(row,{src,weight,ready:end});
+ }
+}
+function resoundEdits(before){
+ if(!playing||!bank)return;
+ const beat=kit!==before.kit||withDrums!==before.withDrums;
+ const bass=JSON.stringify(before.bass)!==JSON.stringify(reese);
+ if(beat||bass)bassTransportChange(beat,bass,false);
+ if(beat||bass||mixState.mute!==before.mix.mute||mixState.solo!==before.mix.solo)mixApplyLevels();
+ const structural=tracks.length!==before.meta.length||tracks.some((v,j)=>{
+  const old=before.meta[j];
+  return old.id!==v.id||old.muted!==v.muted||old.ended!==v.ended||old.base!==v.base;
+ });
+ if(structural){curves=null;startBank(.048,null,true);return}
+ const changed=[];
+ for(let j=0;j<tracks.length;j++)if(overrides[j]!==before.lanes[j])changed.push(j);
+ if(!changed.length)return;
+ curves=null;refreshVoiceSignals(changed);
+ if(tone===OWN&&changed.some(j=>tracks[j].base<0||tracks[j].ended))refreshSound(true,'attack');
+}
+
 function beginAction(kind,meta={}){
+ preview=false;
  const before=snapshot(),running=playing;
- if(running)pause();
  const start={...chosen()};
  gesture={...meta,kind,before,running,start,lane:editLane(),changed:false};
- following=false;
 }
 function adjustGesture(t,n,d){
  const m=gesture,lane=m.lane;
  if(lane[selectedIndex+1]&&m.nextD!==undefined)lane[selectedIndex+1].d=m.nextD;
  adjustPoint(lane,selectedIndex,t,n,d);
- m.changed=true;syncTools();
+ m.changed=true;m.pendingAudio=true;syncTools();
 }
 function endAction(cancel=false){
  const m=gesture;if(!m)return;gesture=null;
@@ -5228,9 +5671,13 @@ function endAction(cancel=false){
  if(m.kind==='pan'||m.kind==='ruler'){syncTools();return}
  const prev=m.before.lanes[m.before.j]||defaults[m.before.meta[m.before.j]?.base];
  if(cancel||!m.changed||JSON.stringify(prev)===JSON.stringify(m.lane)){
-  applySnapshot(m.before);syncTools();
+  if(m.changed||m.previewed){
+   applySnapshot(m.before);curves=null;
+   if(m.previewed)refreshVoiceSignals([selectedVoice]);
+  }else overrides[selectedVoice]=m.before.lanes[selectedVoice];
+  syncTools();
  }else remember(m.before);
- if(m.running){startBank(.12);following=true}updatePlay();
+ updatePlay();
 }
 $('rampBar').oninput=e=>{
  if(!gesture)beginAction('slider');
@@ -5250,7 +5697,7 @@ function addNode(t,n,meta=null){
  const lane=gesture.lane;lane.splice(idx,0,p);
  if(b)lane[idx+1].d=Math.min(b.d,b.t-at);
  if(b&&idx===0)lane[1].d=(b.t-at)*.55;
- gesture.changed=true;gesture.start={...p};gesture.nextD=lane[idx+1]?.d;
+ gesture.changed=true;gesture.pendingAudio=true;gesture.start={...p};gesture.nextD=lane[idx+1]?.d;
  selectedIndex=idx;adding=false;syncTools();
  if(!meta)endAction();
 }
@@ -5265,7 +5712,8 @@ function rulerSeek(x){
  position=t;preview=false;redraw();
 }
 function pointerStart(e){
- if(!editing||gesture||hitDrag||e.button!==0||scrub)return;
+ if(!editing||gesture||hitDrag||dragPanel||e.button!==0||scrub)return;
+ preview=false;
  if(hitID!==null)pickHit(null);
  e.preventDefault();const {x,y}=graphPos(e),g=graphScale(),hit=pointHit(x,y,e.pointerType==='touch');
  if(tool&&y>=54){runTool(x,y);return}
@@ -5315,7 +5763,7 @@ function pointerEnd(e){
  if(m.kind==='pan'&&!m.moved&&!cancel){
   const t=graphScale().time(m.x);
   if(m.hit.kind==='line')pick(m.hit.j,nearestIndex(lineFor(m.hit.j),t));
-  else if(!playing){position=t;pickAtTime(t);redraw()}
+  else if(!playing){position=t;preview=false;pickAtTime(t);redraw()}
  }
  if(m.kind==='ruler'){pickAtTime(position);if(m.resume&&position<duration)toggle()}
  canvas.style.cursor=adding||tool?'crosshair':'grab';hovered=null;redraw();
@@ -5413,7 +5861,7 @@ function loadRhythm(saved){
 }
 function rhythmChange(next,id=hitID,enable=false){
  if(gesture||scrub)return;
- const running=playing;if(running)pause();
+
  const before=snapshot();
  if(enable)withDrums=true;
  if(!next.hits.length)releaseSolo(2);
@@ -5421,7 +5869,7 @@ function rhythmChange(next,id=hitID,enable=false){
  kit=(next.hits===freshKit.hits||(!next.hits.length&&!freshKit.hits.length))&&!next.mute.length?freshKit:next;
  bassBadge();hitID=id;drums=null;tool='';adding=false;
  undoStack.push(before);if(undoStack.length>60)undoStack.shift();redoStack=[];
- savePoints();syncTools();if(running)startBank(.06);updatePlay();
+ savePoints();syncTools();resoundEdits(before);updatePlay();
 }
 function changeHit(h){
  rhythmChange({...kit,hits:kit.hits.map(a=>a.id===h.id?h:a)},h.id);
@@ -5486,7 +5934,7 @@ function kitSync(){
  $('instrument').classList.toggle('kitSolo',active&&mixState.solo===4);
  const h=show&&selectedHit();
  $('instrument').classList.toggle('hitPicked',!!h);
- if(!active)return;
+ applyLayout();if(!active)return;
  laneBox.hidden=!show;
  $('foldKit').setAttribute('aria-expanded',String(show));
  $('kitSound').innerHTML=svg(kitOn()?'volume':'mute');
@@ -5518,7 +5966,7 @@ function hitInspector(h){
 }
 $('kitSound').onclick=()=>setKitSound(!kitOn());
 $('onlyKit').onclick=()=>setKitSound(true,mixState.solo!==4);
-$('foldKit').onclick=()=>{kitOpen=!kitOpen;pickHit(null);resize()};
+$('foldKit').onclick=()=>{kitOpen=!kitOpen;layoutPrefs.open=kitOpen;storeLayout();pickHit(null);resize()};
 $('kitGrid').onclick=()=>{snapHits=!snapHits;kitSync();redraw()};
 $('prevHit').onclick=()=>nextBeat(-1);$('nextHit').onclick=()=>nextBeat(1);
 $('resetKit').onclick=()=>rhythmChange(freshKit,null);
@@ -5608,12 +6056,12 @@ function findHit(e){
  return near;
 }
 gridEl.onpointerdown=e=>{
- if(e.button!==0||gesture||scrub||hitDrag)return;
+ if(e.button!==0||gesture||scrub||dragPanel||hitDrag)return;
  e.preventDefault();
  const {t,name,x}=drumPos(e),old=findHit(e);
  const h=old||moveHit({id:1+kit.hits.reduce((n,a)=>Math.max(n,a.id),-1),name,level:kitRows[kitIndex(name)][4],speed:1},t,name,snapHits);
  hitDrag={id:e.pointerId,old,original:h,next:h,x,off:old?graphScale().x(hitAt(old))-x:0,prev:hitID};
- gridEl.setPointerCapture(e.pointerId);following=false;
+ gridEl.setPointerCapture(e.pointerId);
  if(old)pickHit(old.id);
  redraw();
 };
@@ -5781,7 +6229,16 @@ function prepSynth(){
  paramRow('synMotion','rate','Частота',n=>formatN(n)+' Гц');
  paramRow('synMotion','depth','Глубина',n=>formatN(n)+' центов');
  paramRow('synMotion','verb','Реверберация',percent);
- const keys=$('synKeys');let whites=0;
+ const keys=$('synKeys'),pitchChoice=$('synPitch');let whites=0;
+ for(let n=48;n<=72;n++)pitchChoice.add(new Option(note(n),n,false,n===lastKey));
+ pitchChoice.onchange=()=>{
+  lastKey=Number(pitchChoice.value);
+  if(heldNote!==null&&lastKey!==heldNote){
+   const old=heldNote;heldNote=lastKey;releaseIfFree(old);
+   if(!manual.has(heldNote))keyDown(heldNote);
+   reflectKeys();
+  }
+ };
  for(let n=48;n<=72;n++){
   const el=document.createElement('button'),black=sharp[n%12].length>1;
   el.dataset.key=n;el.className=black?'synBlack':'synWhite';
@@ -5855,7 +6312,7 @@ function liftSynKey(id){
 }
 function touchSynKey(id,n){
  if(synPointers.get(id)===n)return;
- liftSynKey(id);lastKey=n;
+ liftSynKey(id);lastKey=n;$('synPitch').value=String(n);
  if(heldNote!==null&&heldNote!==n){const old=heldNote;heldNote=n;releaseIfFree(old)}
  synPointers.set(id,n);
  if(!manual.has(n))keyDown(n);
@@ -5883,7 +6340,7 @@ function synSaveLabel(){
  $('synApply').textContent=exists?'Обновить':'Сохранить';
  if(!mixHeard(0)){
   $('synHelp').classList.add('warning');
-  $('synHelp').textContent=mixSource(0)?'Мелодия трека заглушена. Проверьте её уровень, Mute и Solo в микшере. Клавиши здесь можно слушать отдельно.':'В редакторе точек выключены все голоса мелодии.';
+  $('synHelp').textContent=mixSource(0)?'Мелодия трека заглушена. Проверьте её уровень, Mute и Solo в микшере. Пробную ноту можно слушать отдельно.':'В редакторе точек выключены все голоса мелодии.';
   return;
  }
  $('synHelp').classList.remove('warning');
@@ -6979,6 +7436,84 @@ $('mixApply').onclick=()=>finishMix(true);
 $('mixCancel').onclick=$('mixClose').onclick=()=>finishMix(false);
 mixDialog.oncancel=e=>{e.preventDefault();finishMix(false)};
 mixDialog.onkeydown=e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)toggle()}};
+
+// Layout is a local preference, independent of the music project.
+function detectTouchKeys(){
+ const touch=navigator.maxTouchPoints>0,keys=$('piano');
+ document.documentElement.classList.toggle('touchKeys',touch);
+ if(keys.dataset.touch===String(touch))return;
+ keys.dataset.touch=String(touch);
+ keys.setAttribute('role',touch?'group':'img');
+ keys.setAttribute('aria-label',touch?'Клавиатура синтезатора':'Индикатор звучащих нот');
+ for(const key of keys.children)key.inert=!touch;
+ lastMask='';redraw();
+}
+detectTouchKeys();
+window.addEventListener('pageshow',detectTouchKeys);
+window.addEventListener('focus',detectTouchKeys);
+matchMedia('(any-pointer: coarse)').addEventListener('change',detectTouchKeys);
+const layoutKey='bloom.layout.v16';
+let layoutPrefs={};
+try{const saved=JSON.parse(localStorage.getItem(layoutKey));if(saved&&typeof saved==='object')layoutPrefs=saved}catch{}
+function storeLayout(){try{localStorage.setItem(layoutKey,JSON.stringify(layoutPrefs))}catch{}}
+const mainEl=document.querySelector('main');
+const grips=['drumRack','piano'];
+let dragPanel=null;
+for(const el of document.querySelectorAll('.lifeOps button,#forkSeconds')){
+ const name=el.title||el.getAttribute('aria-label');
+ if(name)el.setAttribute('aria-label',name);
+}
+function layoutBounds(id){
+ const kit=id==='drumRack',compact=innerWidth<=680;
+ const min=kit?(compact?108:90):38;
+ const max=Math.max(min,Math.floor(Math.min(kit?330:186,innerHeight*(kit?.36:.21))));
+ const value=layoutPrefs[id];
+ const base=kit?clamp(Math.round(innerHeight*.152),compact?126:102,168):clamp(Math.round(innerHeight*.078),45,92);
+ return {min,max,h:clamp(Number.isFinite(value)?value:base,min,max)};
+}
+function applyLayout(){
+ if(!editing)return;
+ for(const id of grips){
+  const {h,min,max}=layoutBounds(id),grip=$(id+'Grip');
+  for(const [name,v] of Object.entries({min,max,now:h})){
+   if(grip.getAttribute('aria-value'+name)!==String(v))grip.setAttribute('aria-value'+name,v);
+  }
+  const key=id==='piano'?'--keysH':'--hitsH',val=h+'px';
+  if(mainEl.style.getPropertyValue(key)!==val)mainEl.style.setProperty(key,val);
+ }
+ measurePlot=true;redraw();
+}
+function sizePanel(id,next){
+ const {min,max,h}=layoutBounds(id);
+ const spare=Math.max(0,$('stage').clientHeight-(innerWidth<=680?220:182));
+ layoutPrefs[id]=clamp(Math.round(next),min,Math.min(max,h+spare));
+ applyLayout();
+}
+for(const id of grips){
+ const grip=$(id+'Grip');
+ grip.onpointerdown=e=>{
+  if(e.button!==0||gesture||hitDrag||dragPanel)return;
+  e.preventDefault();grip.setPointerCapture(e.pointerId);
+  dragPanel={id,pointer:e.pointerId,y:e.clientY,h:layoutBounds(id).h};
+  grip.classList.add('pressed');
+ };
+ grip.onpointermove=e=>{
+  if(dragPanel?.pointer===e.pointerId)sizePanel(id,dragPanel.h+dragPanel.y-e.clientY);
+ };
+ grip.onlostpointercapture=e=>{
+  if(dragPanel?.pointer!==e.pointerId)return;
+  grip.classList.remove('pressed');dragPanel=null;storeLayout();
+ };
+ grip.ondblclick=()=>{delete layoutPrefs[id];applyLayout();storeLayout()};
+ grip.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown','Home','End','Enter'].includes(e.key))return;
+  e.stopPropagation();e.preventDefault();
+  const {h,min,max}=layoutBounds(id);
+  if(e.key==='Enter'){grip.ondblclick();return}
+  sizePanel(id,e.key==='Home'?min:e.key==='End'?max:h+(e.key==='ArrowUp'?8:-8));storeLayout();
+ };
+}
+window.addEventListener('resize',applyLayout);
 
 volume(level);load(REESE);requestAnimationFrame(render);
 
